@@ -673,7 +673,7 @@ html[data-theme="dark"] .api-notice{color:#fbbf24;background:rgba(245,158,11,.08
     <!-- ════════ EXAM AI ════════ -->
     <div class="ai-builder">
       <h3><svg class="icon" width="16" height="16"><use href="#i-sparkles"/></svg> ExamAI · Generate an exam</h3>
-      <p class="hint">Describe the exam you want. ExamAI uses Gemini 3.8 Flash to create objectives and theory questions, added as a new subject below.</p>
+      <p class="hint">Describe the exam you want. ExamAI uses Gemini 3.8 Flash to create objectives and theory questions, added as a new subject below. Get an API key free at <a href="https://aistudio.google.com/apikey" target="_blank">https://aistudio.google.com/apikey</a></p>
       <div class="ai-row">
         <textarea id="aiPrompt" placeholder="e.g. Create an exam for me on the subject ICT. Include 10 objectives and 3 theory questions about computer hardware, software, and networks."></textarea>
         <button class="btn ai" id="aiGenerateBtn">
@@ -791,7 +791,7 @@ import { GoogleGenAI } from 'https://cdn.jsdelivr.net/npm/@google/genai@latest/+
 /* ══════════════════════════════════════════════════════════════
    CONFIGURATION
    ══════════════════════════════════════════════════════════════ */
-const GEMINI_API_KEY = 'AQ.Ab8RN6J4AkJB9XWjjbqjw83jsQtO9LR_tuaez8FOHgKto77iHw';  // ← paste your key from https://aistudio.google.com/apikey
+const GEMINI_API_KEY = '';
 const GEMINI_MODEL   = 'gemini-3-flash-preview';
 
 // Optional PHP marking API — leave blank to run standalone.
