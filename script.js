@@ -4,55 +4,87 @@
   const root = document.documentElement;
 
   /* -----------------------------------------------------
-     1. Theme toggle (persisted in localStorage)
+     0. Safe localStorage (wrapped — never breaks the page
+        if storage is disabled, e.g. on file:// or private mode)
+     ----------------------------------------------------- */
+  const storage = {
+    get(key) {
+      try { return localStorage.getItem(key); }
+      catch (e) { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); }
+      catch (e) { /* ignore */ }
+    }
+  };
+
+  /* -----------------------------------------------------
+     1. Theme toggle
      ----------------------------------------------------- */
   const THEME_KEY = "rn-theme";
   const themeToggle = document.getElementById("themeToggle");
-  const themeIcon = document.getElementById("themeIcon");
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeIcon) themeIcon.textContent = theme === "light" ? "☀️" : "🌙";
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f9fc" : "#070b11");
+    if (meta) {
+      meta.setAttribute("content", theme === "light" ? "#f7f9fc" : "#070b11");
+    }
   }
 
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme === "light" || savedTheme === "dark") {
-    applyTheme(savedTheme);
-  } else {
-    applyTheme("dark");
-  }
+  const savedTheme = storage.get(THEME_KEY);
+  applyTheme(savedTheme === "light" ? "light" : "dark");
 
-  themeToggle?.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    applyTheme(next);
-    localStorage.setItem(THEME_KEY, next);
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      storage.set(THEME_KEY, next);
+    });
+  }
 
   /* -----------------------------------------------------
-     2. Mobile menu
+     2. Mobile menu — bulletproof toggle
      ----------------------------------------------------- */
   const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+  const navLinks   = document.getElementById("navLinks");
 
-  function closeMenu() {
-    navLinks?.classList.remove("is-open");
-    menuToggle?.setAttribute("aria-expanded", "false");
+  function setMenu(open) {
+    if (!navLinks || !menuToggle) return;
+    navLinks.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setMenu(!navLinks.classList.contains("is-open"));
+    });
 
-  navLinks?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
+    /* Close when a nav link is tapped */
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) closeMenu();
-  });
+    /* Close when tapping outside the menu */
+    document.addEventListener("click", (e) => {
+      if (!navLinks.classList.contains("is-open")) return;
+      if (navLinks.contains(e.target) || menuToggle.contains(e.target)) return;
+      setMenu(false);
+    });
+
+    /* Close on resize to desktop */
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) setMenu(false);
+    });
+
+    /* Close on Escape key */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
 
   /* -----------------------------------------------------
      3. Navbar shadow + active link on scroll
@@ -72,8 +104,7 @@
     });
 
     navAnchors.forEach((a) => {
-      const href = a.getAttribute("href");
-      a.classList.toggle("is-active", href === "#" + currentId);
+      a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId);
     });
   }
 
@@ -81,15 +112,10 @@
   onScroll();
 
   /* -----------------------------------------------------
-     4. Typing effect in hero
+     4. Typing effect
      ----------------------------------------------------- */
   const typedEl = document.getElementById("typed");
-  const roles = [
-    "Junior Developer",
-    "Graphics Designer",
-    "Forex Trader",
-    "Child of God"
-  ];
+  const roles = ["Junior Developer", "Graphics Designer", "Forex Trader", "Child of God"];
 
   if (typedEl) {
     let roleIndex = 0;
@@ -100,13 +126,12 @@
     const DELETE_SPEED = 45;
     const HOLD_TIME = 1400;
 
-    function tick() {
+    const tick = () => {
       const current = roles[roleIndex];
 
       if (!deleting) {
         charIndex++;
         typedEl.textContent = current.slice(0, charIndex);
-
         if (charIndex === current.length) {
           deleting = true;
           setTimeout(tick, HOLD_TIME);
@@ -116,7 +141,6 @@
       } else {
         charIndex--;
         typedEl.textContent = current.slice(0, charIndex);
-
         if (charIndex === 0) {
           deleting = false;
           roleIndex = (roleIndex + 1) % roles.length;
@@ -125,7 +149,7 @@
         }
         setTimeout(tick, DELETE_SPEED);
       }
-    }
+    };
 
     setTimeout(tick, 500);
   }
@@ -141,8 +165,12 @@
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter;
 
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      filterButtons.forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
 
       let visibleCount = 0;
 
@@ -157,7 +185,7 @@
   });
 
   /* -----------------------------------------------------
-     6. Scroll reveal (IntersectionObserver)
+     6. Scroll reveal
      ----------------------------------------------------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
 
@@ -173,7 +201,6 @@
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
-
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
