@@ -1,288 +1,294 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Raphael Nwakaji — Programmer, Graphics Designer, and Forex Trader. Portfolio, blog, and contact." />
-  <title>Raphael Nwakaji | Programmer · Graphics Designer · Forex Trader</title>
+  <title>Raphael Nwakaji — Junior Developer, Graphics Designer & Forex Trader</title>
+  <meta name="description" content="Portfolio of Raphael Nwakaji — junior developer, graphics designer and forex trader, building things with purpose and living for God." />
+  <meta name="theme-color" content="#070b11" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="./style.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- ===== Header / Navigation ===== -->
-  <header>
-    <div class="container nav">
-      <a class="logo" href="#home" aria-label="Raphael Nwakaji home">
-        <span class="logo-mark">RN</span>
-        <span>Raphael Nwakaji</span>
-      </a>
 
-      <nav>
-        <ul id="navMenu">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">What I Do</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="btn btn-ghost" href="#contact">Hire Me</a></li>
-        </ul>
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo" aria-label="Raphael Nwakaji — home">RN<span>.</span></a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#services" class="nav__link">What I Do</a>
+        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#contact" class="nav__link">Contact</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ===== Hero ===== -->
   <main>
+    <!-- ===================== HERO ===================== -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow"><span class="dot"></span> Available for freelance & collaborations</span>
-          <h1>Hi, I’m <span class="gradient-text">Raphael Nwakaji</span></h1>
-          <p>
-            A multi-skilled creator working at the intersection of code, design, and markets.
-            I build clean web experiences, craft bold visual identities, and trade the forex market
-            with a disciplined, data-driven approach.
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+
+        <div class="hero__content">
+          <p class="badge"><span class="dot"></span> Available for freelance &amp; junior roles</p>
+
+          <h1 class="hero__title">
+            Hi, I'm <span class="grad-text">Raphael Nwakaji</span>
+          </h1>
+
+          <p class="hero__typed">
+            <span id="typed">Junior Developer</span><span class="cursor" aria-hidden="true">|</span>
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Let’s Work Together</a>
-            <a class="btn btn-ghost" href="#blog">Read My Blog</a>
+          <p class="hero__text">
+            A junior developer, graphics designer and forex trader — learning fast,
+            building clean things, and trying my best to live for God in everything I do.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">View My Projects</a>
+            <a href="#contact" class="btn btn--ghost">Let's Talk</a>
           </div>
 
-          <div class="roles" aria-label="Roles">
-            <span class="role">💻 Programmer</span>
-            <span class="role">🎨 Graphics Designer</span>
-            <span class="role">📈 Forex Trader</span>
-          </div>
+          <ul class="hero__meta">
+            <li><strong>6+</strong><span>Projects built</span></li>
+            <li><strong>3</strong><span>Skill areas</span></li>
+            <li><strong>∞</strong><span>Willingness to learn</span></li>
+          </ul>
         </div>
 
-        <aside class="hero-card" aria-label="Profile summary">
-          <div class="avatar">RN</div>
-          <h2>Raphael Nwakaji</h2>
-          <p class="handle">@raphaelnwakaji · Builder & Trader</p>
-
-          <div class="stat-grid">
-            <div class="stat">
-              <strong>5+</strong>
-              <span>Years coding</span>
-            </div>
-            <div class="stat">
-              <strong>50+</strong>
-              <span>Design projects</span>
-            </div>
-            <div class="stat">
-              <strong>3+</strong>
-              <span>Years trading</span>
-            </div>
-            <div class="stat">
-              <strong>∞</strong>
-              <span>Curiosity</span>
-            </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="avatar-ring">
+            <div class="avatar">RN</div>
           </div>
-        </aside>
+          <div class="float-chip chip--1">💻 Code</div>
+          <div class="float-chip chip--2">🎨 Design</div>
+          <div class="float-chip chip--3">📈 Trading</div>
+          <div class="float-chip chip--4">✝️ Faith</div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ===== About ===== -->
-    <section id="about">
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-head">
-          <h2>About Me</h2>
-          <p>Three disciplines, one mindset: build with precision, design with purpose, and trade with discipline.</p>
+        <div class="section__head reveal">
+          <p class="eyebrow">About Me</p>
+          <h2 class="section__title">Learning, building, and growing — one step at a time.</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="panel">
-            <h3>Who I am</h3>
+        <div class="about">
+          <div class="about__text reveal">
             <p>
-              I’m Raphael Nwakaji — a programmer, graphics designer, and forex trader based in Nigeria.
-              I enjoy turning ideas into working products, creating visuals that communicate clearly,
-              and studying market structure to make informed trading decisions.
+              I'm <strong>Raphael Nwakaji</strong>, a junior developer with a strong love for
+              turning ideas into things people can actually use. I work mostly with
+              HTML, CSS and JavaScript, and I'm steadily growing into full-stack development.
             </p>
-            <p style="margin-top: 12px;">
-              Whether I’m writing code, designing a brand, or analyzing charts, I focus on clarity,
-              consistency, and long-term growth.
+            <p>
+              Alongside code, I design — logos, flyers, brand kits and social media graphics.
+              I also trade forex, which has taught me patience, discipline and risk management
+              (lessons that apply far beyond the charts).
             </p>
-          </div>
+            <p>
+              Above all, I'm a Christian trying my best to live for God. That shapes how I work:
+              with honesty, excellence and respect for the people I build for.
+            </p>
 
-          <div class="panel">
-            <h3>How I work</h3>
-            <ul class="check-list">
-              <li>Clean, responsive, and accessible web development.</li>
-              <li>Brand-focused graphics design with strong visual hierarchy.</li>
-              <li>Risk-managed forex trading with technical and fundamental analysis.</li>
-              <li>Clear communication, timely delivery, and continuous improvement.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills / Services ===== -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-head">
-          <h2>What I Do</h2>
-          <p>A blend of technical, creative, and financial skills that help me solve problems from multiple angles.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <div class="icon">💻</div>
-            <h3>Programming</h3>
-            <p>Building fast, responsive websites and web apps with modern tools and clean code.</p>
-            <div class="tags">
+            <div class="tag-row">
               <span class="tag">HTML</span>
               <span class="tag">CSS</span>
               <span class="tag">JavaScript</span>
-              <span class="tag">React</span>
-              <span class="tag">Node.js</span>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <div class="icon">🎨</div>
-            <h3>Graphics Design</h3>
-            <p>Creating visual identities, social media graphics, flyers, and UI designs that stand out.</p>
-            <div class="tags">
-              <span class="tag">Photoshop</span>
-              <span class="tag">Illustrator</span>
+              <span class="tag">Git &amp; GitHub</span>
               <span class="tag">Figma</span>
-              <span class="tag">Branding</span>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <div class="icon">📈</div>
-            <h3>Forex Trading</h3>
-            <p>Analyzing currency markets with technical and fundamental strategies while managing risk.</p>
-            <div class="tags">
-              <span class="tag">Technical Analysis</span>
-              <span class="tag">Risk Management</span>
-              <span class="tag">Price Action</span>
-              <span class="tag">Market Structure</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Blog ===== -->
-    <section id="blog">
-      <div class="container">
-        <div class="section-head">
-          <h2>Latest From the Blog</h2>
-          <p>Notes on coding, design, trading psychology, and the lessons I pick up along the way.</p>
-        </div>
-
-        <div class="blog-grid">
-          <article class="post">
-            <div class="post-meta">
-              <span class="pill">Programming</span>
-              <span>Jun 12, 2025</span>
-            </div>
-            <h3>How I Structure My Frontend Projects for Speed and Clarity</h3>
-            <p>A practical look at folder structure, reusable components, and keeping CSS maintainable as projects grow.</p>
-            <a class="read-more" href="#contact">Read more →</a>
-          </article>
-
-          <article class="post">
-            <div class="post-meta">
-              <span class="pill">Design</span>
-              <span>May 28, 2025</span>
-            </div>
-            <h3>Designing for Trust: Visual Principles That Convert</h3>
-            <p>Why spacing, contrast, and consistency matter more than decoration — and how to apply them quickly.</p>
-            <a class="read-more" href="#contact">Read more →</a>
-          </article>
-
-          <article class="post">
-            <div class="post-meta">
-              <span class="pill">Forex</span>
-              <span>May 09, 2025</span>
-            </div>
-            <h3>Risk First, Profit Second: My Forex Trading Checklist</h3>
-            <p>The simple pre-trade routine I use to protect capital, avoid overtrading, and stay consistent.</p>
-            <a class="read-more" href="#contact">Read more →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2>Let’s Build Something</h2>
-          <p>Have a project, a design idea, or want to talk markets? Send me a message and I’ll get back to you.</p>
-        </div>
-
-        <div class="contact-wrap">
-          <div class="contact-card">
-            <h3>Get in touch</h3>
-            <p>I’m open to freelance projects, collaborations, and interesting conversations.</p>
-
-            <div class="contact-lines">
-              <div class="contact-line">📧 <span>hello@raphaelnwakaji.com</span></div>
-              <div class="contact-line">📍 <span>Nigeria · Available worldwide</span></div>
-              <div class="contact-line">💼 <span>Open to freelance & remote roles</span></div>
+              <span class="tag">Photoshop</span>
+              <span class="tag">Forex / Market Analysis</span>
             </div>
           </div>
 
-          <form action="#" method="post">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Your name" required />
+          <aside class="about__card reveal">
+            <h3>Quick Facts</h3>
+            <ul class="facts">
+              <li><span>Role</span><strong>Junior Developer</strong></li>
+              <li><span>Also</span><strong>Graphics Designer</strong></li>
+              <li><span>Trading</span><strong>Forex Trader</strong></li>
+              <li><span>Faith</span><strong>Living for God</strong></li>
+              <li><span>Status</span><strong class="text-accent">Open to work</strong></li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--full">Hire Me</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">What I Do</p>
+          <h2 class="section__title">Three crafts, one purpose.</h2>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card service reveal">
+            <div class="service__icon">💻</div>
+            <h3>Web Development</h3>
+            <p>
+              Responsive, accessible websites and small web apps built with
+              HTML, CSS and JavaScript — clean code, fast load times.
+            </p>
+            <ul class="check-list">
+              <li>Landing pages</li>
+              <li>Portfolio &amp; business sites</li>
+              <li>UI interactions</li>
+            </ul>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service__icon">🎨</div>
+            <h3>Graphics Design</h3>
+            <p>
+              Visuals that communicate clearly — from logos and brand kits to
+              flyers and social media content that actually looks good.
+            </p>
+            <ul class="check-list">
+              <li>Logo &amp; brand identity</li>
+              <li>Flyers &amp; posters</li>
+              <li>Social media graphics</li>
+            </ul>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service__icon">📈</div>
+            <h3>Forex Trading</h3>
+            <p>
+              Studying charts, managing risk and trading with discipline —
+              sharing what I learn along the way.
+            </p>
+            <ul class="check-list">
+              <li>Technical analysis</li>
+              <li>Risk management</li>
+              <li>Trading journal &amp; notes</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Projects Showcase</p>
+          <h2 class="section__title">Things I've built &amp; designed.</h2>
+          <p class="section__sub">
+            A selection of my work — websites, designs and trading tools.
+            Replace these placeholders with your own projects.
+          </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters reveal" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="trading">Trading</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="projects" id="projectsGrid">
+
+          <article class="project reveal" data-category="web">
+            <div class="project__thumb" style="--g1:#6366f1;--g2:#22d3ee">
+              <span>📝</span>
             </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            <div class="project__body">
+              <div class="project__top">
+                <h3>Examination Board Online</h3>
+                <span class="chip">Web</span>
+              </div>
+              <p>A web platform where you can set exams for yourself, take them online, and get instant results — with ExamAI to create seamless exams!!!</p>
+              <div class="tag-row tag-row--sm">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              </div>
+              <div class="project__links">
+                <a href="./projects/exam-board.html" class="link">Visit</a>
+              </div>
             </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project or idea..." required></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit">Send Message</button>
-          </form>
+          </article>
+        </div>
+
+        <p class="projects__empty" id="projectsEmpty" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="section__head section__head--center reveal">
+            <p class="eyebrow">Get In Touch</p>
+            <h2 class="section__title">Let's build something together.</h2>
+            <p class="section__sub">
+              Got a project, a design idea, or just want to say hi?
+              My inbox is always open.
+            </p>
+          </div>
+
+          <div class="contact__grid reveal">
+            <a class="contact-card" href="mailto:your.email@example.com">
+              <span class="contact-card__icon">✉️</span>
+              <span class="contact-card__label">Email</span>
+              <span class="contact-card__value">raphyify@gmail.com</span>
+            </a>
+
+            <a class="contact-card" href="https://github.com/yourusername" target="_blank" rel="noopener">
+              <span class="contact-card__icon">🐙</span>
+              <span class="contact-card__label">GitHub</span>
+              <span class="contact-card__value">@raphyify</span>
+            </a>
+
+            <a class="contact-card" href="https://wa.me/2349043499009" target="_blank" rel="noopener">
+              <span class="contact-card__icon">💬</span>
+              <span class="contact-card__label">WhatsApp</span>
+              <span class="contact-card__value">Chat with me</span>
+            </a>
+          </div>
+
+          <blockquote class="verse reveal">
+            “Whatever you do, work at it with all your heart, as working for the Lord.”
+            <cite>— Colossians 3:23</cite>
+          </blockquote>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer>
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Raphael Nwakaji. All rights reserved.</p>
-      <div class="socials" aria-label="Social links">
-        <a href="#" aria-label="GitHub">GH</a>
-        <a href="#" aria-label="LinkedIn">LI</a>
-        <a href="#" aria-label="Twitter / X">X</a>
-        <a href="#" aria-label="Instagram">IG</a>
-      </div>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Raphael Nwakaji. Built with faith &amp; code.</p>
+      <a href="#home" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script>
-    // Mobile navigation toggle
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    // Close mobile menu when a link is clicked
-    navMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
